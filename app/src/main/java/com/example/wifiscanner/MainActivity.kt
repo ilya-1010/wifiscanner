@@ -58,13 +58,14 @@ class MainActivity : AppCompatActivity() {
 
         Shizuku.addBinderReceivedListenerSticky { runOnUiThread { updateStatus() } }
         Shizuku.addBinderDeadListener { runOnUiThread { updateStatus() } }
-        Shizuku.addRequestPermissionResultListener { _, _ -> updateStatus() }
+        Shizuku.addRequestPermissionResultListener(permListener)
         updateStatus()
     }
 
+    private val permListener = Shizuku.OnRequestPermissionResultListener { _, _ -> updateStatus() }
     override fun onDestroy() {
         scope.cancel()
-        runCatching { Shizuku.removeRequestPermissionResultListener(REQUEST_CODE) }
+        runCatching { Shizuku.removeRequestPermissionResultListener(permListener) }
         super.onDestroy()
     }
 
@@ -74,7 +75,7 @@ class MainActivity : AppCompatActivity() {
         runCatching { Shizuku.pingBinder() }.getOrDefault(false)
 
     private fun hasPermission(): Boolean =
-        runCatching { Shizuku.checkSelfPermission() == Shizuku.PERMISSION_GRANTED }.getOrDefault(false)
+        runCatching { Shizuku.checkSelfPermission() == android.content.pm.PackageManager.PERMISSION_GRANTED }.getOrDefault(false)
 
     private fun updateStatus() {
         status.text = when {
@@ -134,7 +135,7 @@ class MainActivity : AppCompatActivity() {
         val devices = NeighParser.parse(runShell("ip neigh show"), ownMac)
 
         // Имена хостов: параллельно, таймаут на всё
-        coroutineScope {
+        kotlinx.coroutines.runBlocking {
             val jobs = devices.map { d ->
                 launch(Dispatchers.IO) {
                     runCatching {
