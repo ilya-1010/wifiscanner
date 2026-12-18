@@ -157,16 +157,7 @@ class MainActivity : AppCompatActivity() {
             withTimeoutOrNull(10_000) { jobs.joinAll() }
         }
 
-        devices.forEach {
-        devices.forEach {
-            it.vendor = VendorDb.lookup(it.mac)
-            val g = VendorDb.guessKind(it.hostname, it.vendor)
-            val g = VendorDb.guessKind(it.hostname, it.vendor)
-            if (g.isNotBlank() && g != "Устройство") it.kind = g
-        }
-            val g = VendorDb.guessKind(it.hostname, it.vendor)
-            if (g.isNotBlank() && g != "Устройство") it.kind = g
-        }
+        devices.forEach { it.vendor = VendorDb.lookup(it.mac); val g = VendorDb.guessKind(it.hostname, it.vendor); if (g.isNotBlank() && g != "Устройство") it.kind = g }
 
         val ownIp = devices.firstOrNull()?.ip
         return devices.sortedWith(
