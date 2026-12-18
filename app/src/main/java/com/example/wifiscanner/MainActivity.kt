@@ -2,6 +2,9 @@ package com.example.wifiscanner
 
 import android.content.Intent
 import android.os.Bundle
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.text.Editable
 import android.text.TextWatcher
 import android.widget.Button
@@ -109,7 +112,7 @@ class MainActivity : AppCompatActivity() {
                 allDevices.clear()
                 allDevices.addAll(result)
                 adapter.refilter()
-                status.text = "Найдено устройств: ${result.size}"
+                status.text = "Найдено устройств: ${result.size} • VPN: ${if (vpnActive()) "вкл" else "выкл"}"
             } catch (e: Exception) {
                 status.text = "Ошибка: ${e.message}"
             }
@@ -168,6 +171,13 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private fun vpnActive(): Boolean {
+        val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+        return cm.allNetworks.any { n ->
+            val caps = cm.getNetworkCapabilities(n)
+            caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+        }
+    }
     private fun runShell(cmd: String): String = try {
         val p = Shizuku.newProcess(arrayOf("sh", "-c", cmd), null, null)
         val reader = BufferedReader(InputStreamReader(p.inputStream))
