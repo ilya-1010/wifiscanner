@@ -134,6 +134,16 @@ class MainActivity : AppCompatActivity() {
 
         val devices = NeighParser.parse(runShell("ip neigh show"), ownMac)
 
+        // Классификация: шлюз и рандомизированные MAC
+        devices.forEach { d ->
+            val first = d.mac.split(":").firstOrNull()?.toIntOrNull(16) ?: 0
+            d.kind = when {
+                d.ip.endsWith(".1") -> "Роутер (шлюз)"
+                (first and 0x02) != 0 -> "Телефон (случайный MAC)"
+                else -> "Устройство"
+            }
+        }
+
         // Имена хостов: параллельно, таймаут на всё
         kotlinx.coroutines.runBlocking {
             val jobs = devices.map { d ->
