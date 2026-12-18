@@ -30,6 +30,29 @@ class DeviceAdapter(private val source: MutableList<Device>) :
                        else "Устройство ${d.ip.substringAfterLast('.')}"
         h.subtitle.text = "${d.ip}  •  ${d.mac}${if (d.vendor.isEmpty()) "" else "  •  ${d.vendor}"}${if (d.model.isEmpty()) "" else "  •  ${d.model}"}"
         h.state.text = if (d.reachable) "${d.kind} • онлайн" else "${d.kind} • давно не отвечал"
+        h.itemView.setOnClickListener {
+            val c = h.itemView.context
+            val pad = (20 * c.resources.displayMetrics.density).toInt()
+            val box = android.widget.LinearLayout(c)
+            box.orientation = android.widget.LinearLayout.VERTICAL
+            box.setPadding(pad, pad, pad, pad)
+            fun row(l: String, v: String) {
+                if (v.isNotBlank()) {
+                    val t = android.widget.TextView(c)
+                    t.text = l + ": " + v
+                    t.textSize = 15f
+                    box.addView(t)
+                }
+            }
+            row("Имя", d.hostname)
+            row("IP", d.ip)
+            row("MAC", d.mac)
+            row("Производитель", d.vendor)
+            row("Модель", d.model)
+            row("Тип", d.kind)
+            row("Статус", if (d.reachable) "онлайн" else "давно не отвечал")
+            androidx.appcompat.app.AlertDialog.Builder(c).setTitle(if (d.hostname.isNotBlank()) d.hostname else "Устройство " + d.ip).setView(box).setPositiveButton("Закрыть", null).show()
+        }
     }
 
     fun filter(q: String) {
