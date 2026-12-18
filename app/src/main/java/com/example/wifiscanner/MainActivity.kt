@@ -157,7 +157,7 @@ class MainActivity : AppCompatActivity() {
             withTimeoutOrNull(10_000) { jobs.joinAll() }
         }
 
-        devices.forEach { it.vendor = VendorDb.lookup(it.mac); val g = VendorDb.guessKind(it.hostname, it.vendor); if (g.isNotBlank() && g != "Устройство") it.kind = g }
+        devices.forEach { it.vendor = VendorDb.lookup(it.mac); val g = VendorDb.guessKind(it.hostname, it.vendor); if (g.isNotBlank() && !g.endsWith("Устройство")) it.kind = g }
 
         devices.forEach { d -> val b = d.mac.split(":").firstOrNull()?.toIntOrNull(16) ?: 0; d.kind = when { d.ip.endsWith(".1") -> "Роутер (шлюз)"; (b and 0x02) != 0 -> "Телефон (случайный MAC)"; else -> d.kind } }
         val ownIp = devices.firstOrNull()?.ip
