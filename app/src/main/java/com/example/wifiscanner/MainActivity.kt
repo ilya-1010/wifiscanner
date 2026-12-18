@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
     private var scanning = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        VendorDb.init(applicationContext)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
