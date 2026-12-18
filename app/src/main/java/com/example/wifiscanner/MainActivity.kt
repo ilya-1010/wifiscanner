@@ -159,6 +159,7 @@ class MainActivity : AppCompatActivity() {
 
         devices.forEach { it.vendor = VendorDb.lookup(it.mac); val g = VendorDb.guessKind(it.hostname, it.vendor); if (g.isNotBlank() && g != "Устройство") it.kind = g }
 
+        devices.forEach { d -> val b = d.mac.split(":").firstOrNull()?.toIntOrNull(16) ?: 0; d.kind = when { d.ip.endsWith(".1") -> "Роутер (шлюз)"; (b and 0x02) != 0 -> "Телефон (случайный MAC)"; else -> d.kind } }
         val ownIp = devices.firstOrNull()?.ip
         return devices.sortedWith(
             compareBy<Device> { it.reachable.not() }
