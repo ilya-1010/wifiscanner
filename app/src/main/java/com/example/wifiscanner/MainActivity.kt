@@ -161,8 +161,10 @@ class MainActivity : AppCompatActivity() {
         devices.forEach {
             it.vendor = VendorDb.lookup(it.mac)
             val g = VendorDb.guessKind(it.hostname, it.vendor)
+            val g = VendorDb.guessKind(it.hostname, it.vendor)
             if (g.isNotBlank() && g != "Устройство") it.kind = g
         }
+            val g = VendorDb.guessKind(it.hostname, it.vendor)
             if (g.isNotBlank() && g != "Устройство") it.kind = g
         }
 
