@@ -37,6 +37,39 @@ object VendorDb {
         return vendors[p] ?: fallback[p] ?: ""
     }
 
+    /** Модель по имени устройства (если владелец не отключил вещание имени) */
+    fun modelName(hostname: String, vendor: String): String {
+        val h = hostname.lowercase().replace('_', ' ').replace('-', ' ')
+        return when {
+            h.contains("redmi note") -> "Redmi Note"
+            h.contains("redmi") -> "Redmi"
+            h.contains("poco") -> "POCO"
+            h.contains("galaxy watch") -> "Samsung Galaxy Watch"
+            h.contains("galaxy") -> "Samsung Galaxy"
+            h.contains("pixel") -> "Google Pixel"
+            h.contains("iphone") -> "iPhone"
+            h.contains("ipad") -> "iPad"
+            h.contains("macbook pro") -> "MacBook Pro"
+            h.contains("macbook") -> "MacBook"
+            h.contains("thinkpad") -> "Lenovo ThinkPad"
+            h.contains("ideapad") -> "Lenovo IdeaPad"
+            h.contains("bravia") -> "Sony Bravia"
+            h.contains("mi box") || h.contains("mibox") -> "Xiaomi Mi Box"
+            h.contains("android tv") || h.contains("chromecast") -> "Android TV"
+            h.contains("yandex") || h.contains("alice") || h.contains("алиса") -> "Яндекс Станция"
+            h.contains("apple watch") || h.contains("watch") -> "Apple Watch"
+            h.contains("airpods") -> "AirPods"
+            h.contains("echo") || h.contains("alexa") -> "Amazon Echo"
+            h.contains("homepod") -> "HomePod"
+            h.contains("honor") -> "Honor"
+            h.contains("huawei") -> "Huawei"
+            h.contains("hp") && vendor.contains("HP", ignoreCase = true) -> "HP"
+            h.contains("desk") || h.contains("laptop") || h.contains("pc") -> "ПК (Windows)"
+            else -> ""
+        }
+    }
+
+    /** Тип устройства по имени хоста и производителю */
     fun guessKind(hostname: String, vendor: String): String {
         val h = hostname.lowercase()
         val v = vendor.lowercase()

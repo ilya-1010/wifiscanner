@@ -28,7 +28,7 @@ class DeviceAdapter(private val source: MutableList<Device>) :
         // только text = ..., никакого HTML — XSS невозможен
         h.title.text = if (d.hostname.isNotBlank()) d.hostname
                        else "Устройство ${d.ip.substringAfterLast('.')}"
-        h.subtitle.text = "${d.ip}  •  ${d.mac}${if (d.vendor.isEmpty()) "" else "  •  ${d.vendor}"}"
+        h.subtitle.text = "${d.ip}  •  ${d.mac}${if (d.vendor.isEmpty()) "" else "  •  ${d.vendor}"}${if (d.model.isEmpty()) "" else "  •  ${d.model}"}"
         h.state.text = if (d.reachable) "${d.kind} • онлайн" else "${d.kind} • давно не отвечал"
     }
 

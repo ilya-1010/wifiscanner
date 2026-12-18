@@ -6,5 +6,6 @@ data class Device(
     val reachable: Boolean,
     var hostname: String,
     var vendor: String = "",
-    var kind: String = ""
+    var kind: String = "",
+    var model: String = ""
 )
